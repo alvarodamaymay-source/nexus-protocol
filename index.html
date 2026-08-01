@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NEXUS PROTOCOL - Premium Edition</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Janela Modal do QR Code (Checkout) -->
+    <div class="modal-overlay" id="paymentModal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3>Finalizar Acesso (<span id="modalPlanName">Plano</span>)</h3>
+                <i data-lucide="x" class="close-modal" onclick="closeCheckout()"></i>
+            </div>
+            <div class="modal-body">
+                <p>Escaneie o QR Code abaixo para concluir a simulação de pagamento:</p>
+                <div class="qr-container">
+                    <img src="https://api.qrserver.com/v1/create-qr-code/?size=180x180&data=BypassNexusProtocolSimulado" alt="QR Code de Teste">
+                </div>
+                <div class="status-loading">
+                    <div class="spinner"></div>
+                    <span>Aguardando detecção do pagamento...</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navegação -->
+    <header class="navbar">
+        <div class="logo">NEXUS <span>PROTOCOL</span></div>
+        <nav class="nav-links">
+            <a href="#features">Recursos</a>
+            <a href="#pricing">Planos</a>
+            <a href="#trust">É Confiável?</a>
+            <a href="#faq">FAQ</a>
+        </nav>
+        <a href="#pricing" class="cta-nav">Adquirir</a>
+    </header>
+
+    <!-- Seção Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <div class="badge">NOVA VERSÃO 4.0 DISPONÍVEL</div>
+            <h1>Eleve seu jogo ao nível <span>máximo</span></h1>
+            <p>A interface mais avançada, otimizada e personalizável para simulações e monitoramento de rede em tempo real. Estabilidade total e visual premium.</p>
+            <div class="hero-btns">
+                <a href="#pricing" class="btn-primary">Ver Planos</a>
+                <a href="#features" class="btn-secondary">Conhecer Funções</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Recursos -->
+    <section id="features" class="features">
+        <h2 class="section-title">Por que escolher o <span>NEXUS</span>?</h2>
+        <div class="features-grid">
+            <div class="feature-card">
+                <i data-lucide="zap"></i>
+                <h3>Desempenho Otimizado</h3>
+                <p>Construído com foco em eficiência, garantindo que a interface funcione sem causar quedas de performance no seu sistema.</p>
+            </div>
+            <div class="feature-card">
+                <i data-lucide="sliders"></i>
+                <h3>Altamente Customizável</h3>
+                <p>Altere ranges de FOV, taxas de suavização e ative módulos independentes através de cliques simples.</p>
+            </div>
+            <div class="feature-card">
+                <i data-lucide="shield"></i>
+                <h3>Módulos de Proteção</h3>
+                <p>Inclui chaves simuladas de mascaramento de assinatura e bypass de validação de memória integrados diretamente no painel.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção de Preços -->
+    <section id="pricing" class="pricing">
+        <h2 class="section-title">Escolha seu <span>Acesso</span></h2>
+        <div class="price-grid">
+            
+            <!-- Plano Semanal -->
+            <div class="price-card">
+                <h3>Acesso Semanal</h3>
+                <div class="price">R$ 15<span>/7 dias</span></div>
+                <ul class="price-features">
+                    <li><i data-lucide="check"></i> Painel Completo v4.0</li>
+                    <li><i data-lucide="check"></i> Atualizações inclusas</li>
+                    <li><i data-lucide="check"></i> Suporte via Discord</li>
+                </ul>
+                <button class="btn-buy" onclick="openCheckout('Semanal')">Selecionar Plano</button>
+            </div>
+
+            <!-- Plano Mensal (Destaque) -->
+            <div class="price-card popular">
+                <div class="card-badge">MAIS VENDIDO</div>
+                <h3>Acesso Mensal</h3>
+                <div class="price">R$ 35<span>/30 dias</span></div>
+                <ul class="price-features">
+                    <li><i data-lucide="check"></i> Painel Completo v4.0</li>
+                    <li><i data-lucide="check"></i> Atualizações prioritárias</li>
+                    <li><i data-lucide="check"></i> Suporte VIP 24/7</li>
+                    <li><i data-lucide="check"></i> Acesso a betas privadas</li>
+                </ul>
+                <button class="btn-buy" onclick="openCheckout('Mensal')">Adquirir Acesso</button>
+            </div>
+
+            <!-- Plano Vitalício -->
+            <div class="price-card">
+                <h3>Acesso Vitalício</h3>
+                <div class="price">R$ 90<span>/Único</span></div>
+                <ul class="price-features">
+                    <li><i data-lucide="check"></i> Acesso permanente</li>
+                    <li><i data-lucide="check"></i> Todas as futuras versões</li>
+                    <li><i data-lucide="check"></i> Suporte VIP Direto</li>
+                </ul>
+                <button class="btn-buy" onclick="openCheckout('Vitalício')">Garantir Vaga</button>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Seção "É Confiável?" -->
+    <section id="trust" class="trust-section">
+        <h2 class="section-title">O Nexus é <span>Confiável</span>?</h2>
+        <p class="trust-subtitle">Nossa maior garantia é a satisfação de quem utiliza a nossa interface diariamente. Veja o feedback da comunidade:</p>
+        
+        <div class="feedback-grid">
+            <div class="feedback-card">
+                <div class="user-info">
+                    <div class="user-avatar">LL</div>
+                    <div>
+                        <h4>Lucas L.</h4>
+                        <span class="user-tag">Cliente Mensal</span>
+                    </div>
+                </div>
+                <p class="user-comment">"Menu muito limpo e não dá queda de FPS igual aos outros que testei por aí. O suporte respondeu rápido no Discord pra tirar dúvida do injetor."</p>
+                <div class="stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="user-info">
+                    <div class="user-avatar">DR</div>
+                    <div>
+                        <h4>Diego R.</h4>
+                        <span class="user-tag">Cliente Vitalício</span>
+                    </div>
+                </div>
+                <p class="user-comment">"Peguei o plano vitalício e não me arrependo. As abas de customização funcionam perfeitamente e o design roxo ficou sensacional no monitor."</p>
+                <div class="stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </div>
+
+            <div class="feedback-card">
+                <div class="user-info">
+                    <div class="user-avatar">G7</div>
+                    <div>
+                        <h4>Gabriel_07</h4>
+                        <span class="user-tag">Cliente Semanal</span>
+                    </div>
+                </div>
+                <p class="user-comment">"Injetei liso, a interface é muito bonita de mexer e os comandos respondem na hora. Próxima renovação vou pegar o mensal com certeza."</p>
+                <div class="stars"><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i><i data-lucide="star"></i></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção FAQ -->
+    <section id="faq" class="faq">
+        <h2 class="section-title">Perguntas <span>Frequentes</span></h2>
+        <div class="faq-list">
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Como recebo o produto após a compra? <i data-lucide="plus"></i></div>
+                <div class="faq-answer">O envio é feito de forma automática imediatamente após a confirmação do pagamento no sistema.</div>
+            </div>
+            <div class="faq-item" onclick="toggleFaq(this)">
+                <div class="faq-question">Preciso configurar algo complexo? <i data-lucide="plus"></i></div>
+                <div class="faq-answer">Não. O sistema foi projetado para ser "Plug and Play", bastando abrir a interface para que todas as funções padrão comecem a responder.</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <p>&copy; 2026 NEXUS PROTOCOL. Todos os direitos reservados. Este é um site de demonstração de interface.</p>
+    </footer>
+
+    <script src="script.js"></script>
+    <script>lucide.createIcons();</script>
+</body>
+</html>
